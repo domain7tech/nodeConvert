@@ -1,1 +1,31 @@
+{
+  "pipeline": "atlis",
 
+  "model": "gpt-4.1-mini",
+  "endpoint": "chat_completions",
+
+  "temperature": 0.7,
+  "max_tokens": 500,
+
+  "ai": {
+    "mode": "image_analysis",
+
+    "prompt": "Analyze this image and return ONLY valid JSON with the following keys: summary, email. Extract any visible email address.",
+
+    "responseFormat": "json",
+    "strictJson": true,
+
+    "input": {
+      "type": "image_base64",
+      "format": "data_url"
+    },
+
+    "output": {
+      "type": "json",
+      "schema": {
+        "summary": "string",
+        "email": "string"
+      }
+    }
+  }
+}
